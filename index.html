@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditionals Replacements — B1 Practice Lab 2</title>
+<link rel="icon" type="image/png" href="favicon.png">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+        /* Soft pastel ambient background orbs */
+        .bg-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(110px);
+            opacity: 0.42;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Smooth reveal animation for drawers */
+        .reveal-box {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Offset anchor scroll for sticky header */
+        .exercise-section {
+            scroll-margin-top: 136px;
+        }
+        /* Hide scrollbar on horizontal nav pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-indigo-100 selection:text-indigo-900 pb-16">
+
+    <!-- Ambient Pastel Background Orbs -->
+    <div class="bg-orb w-[520px] h-[520px] -top-40 -left-32 bg-gradient-to-br from-purple-200 via-sky-200 to-teal-200"></div>
+    <div class="bg-orb w-[480px] h-[480px] top-1/3 -right-32 bg-gradient-to-tr from-rose-200 via-orange-100 to-indigo-200"></div>
+    <div class="bg-orb w-[500px] h-[500px] -bottom-40 left-1/4 bg-gradient-to-tr from-emerald-200 via-teal-100 to-violet-200"></div>
+
+    <!-- ========================================================= -->
+    <!-- STICKY TOP HEADER BAR -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-xs">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- App Title & Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 via-indigo-500 to-sky-400 flex items-center justify-center text-white font-display font-extrabold text-sm shadow-sm shrink-0">
+                        L2
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-display font-extrabold text-slate-900 text-base sm:text-lg leading-tight">
+                                Conditionals Replacements &middot; Lab 2
+                            </h1>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200/70">
+                                B1 / EVI
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 hidden sm:block">5 Fresh Formats &bull; 40 Exam-Style Sentences</p>
+                    </div>
+                </div>
+
+                <!-- Live Score + Quick Rules -->
+                <div class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-200/80 px-3 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                        <span id="global-score-text" class="text-xs sm:text-sm font-bold text-slate-800">0 / 40</span>
+                    </div>
+
+                    <button type="button" onclick="openRulesModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-500 hover:opacity-95 text-white shadow-sm transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        <span>Quick Rules</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Smooth Gradient Progress Bar -->
+            <div class="w-full h-1.5 bg-slate-200/70 rounded-full overflow-hidden mt-3">
+                <div id="global-progress-bar" class="h-full bg-gradient-to-r from-violet-400 via-sky-400 via-teal-400 to-rose-400 transition-all duration-500 ease-out" style="width: 0%;"></div>
+            </div>
+
+            <!-- Quick-Jump Navigation Pills -->
+            <nav class="flex items-center gap-1.5 overflow-x-auto pt-2.5 pb-0.5 no-scrollbar">
+                <a href="#ex1" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 hover:bg-violet-100 border border-violet-200/70 transition-colors">1. Context Choice</a>
+                <a href="#ex2" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200/70 transition-colors">2. Match Meaning</a>
+                <a href="#ex3" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200/70 transition-colors">3. Formal Upgrade</a>
+                <a href="#ex4" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200/70 transition-colors">4. Sentence Builder</a>
+                <a href="#ex5" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200/70 transition-colors">5. EVI Interview Story</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- MAIN PRACTICE AREA -->
+    <!-- ========================================================= -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <!-- Intro Card -->
+        <div class="bg-white/85 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-violet-600 mb-1">
+                    Interactive Practice Lab 2 &bull; 5 Exercises (40 Sentences)
+                </span>
+                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+                    Train Your Conditionals for Real Life &amp; EVI
+                </h2>
+                <p class="text-sm text-slate-600 mt-1">
+                    Each sentence includes its own <strong>Hint</strong>, <strong>Explanation</strong>, and <strong>Show Answer</strong> buttons. When you click <strong>Check Exercise</strong>, wrong answers stay editable so you can fix them right away.
+                </p>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 shrink-0 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/70">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Correct
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400 ml-2"></span> Fix &amp; re-check
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- EXERCISE 1: CONTEXT CHOICE — REPLACING IF -->
+        <!-- ========================================================= -->
+        <section id="ex1" class="exercise-section bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-violet-400 via-purple-400 to-sky-400"></div>
+            <div class="p-5 sm:p-7">
+                <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-violet-500 to-sky-500 text-white">Exercise 1</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-50 text-violet-700 border border-violet-200/70">Inline Dropdown</span>
+                        </div>
+                        <h3 class="font-display text-xl font-extrabold text-slate-900">Context Choice — Replacing IF</h3>
+                        <p class="text-sm text-slate-500 mt-0.5">Choose the best replacement for <em>if</em> from each dropdown menu.</p>
+                    </div>
+                    <span id="ex1-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">0 / 8</span>
+                </div>
+
+                <div id="ex1-items" class="space-y-3.5"></div>
+                <div id="ex1-actions" class="mt-6 pt-5 border-t border-slate-100"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- EXERCISE 2: MATCH THE MEANING — REPLACING WILL, WOULD & WOULD HAVE -->
+        <!-- ========================================================= -->
+        <section id="ex2" class="exercise-section bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400"></div>
+            <div class="p-5 sm:p-7">
+                <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-emerald-500 to-teal-500 text-white">Exercise 2</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200/70">Pill-Chip Selection</span>
+                        </div>
+                        <h3 class="font-display text-xl font-extrabold text-slate-900">Match the Meaning — Replacing WILL, WOULD &amp; WOULD HAVE</h3>
+                        <p class="text-sm text-slate-500 mt-0.5">Look at the meaning badge and pick the pill that fits the conditional type.</p>
+                    </div>
+                    <span id="ex2-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">0 / 8</span>
+                </div>
+
+                <div id="ex2-items" class="space-y-3.5"></div>
+                <div id="ex2-actions" class="mt-6 pt-5 border-t border-slate-100"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- EXERCISE 3: EVI FORMAL UPGRADE — INVERSION & SHORT FORMS -->
+        <!-- ========================================================= -->
+        <section id="ex3" class="exercise-section bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-orange-300 via-rose-400 to-pink-400"></div>
+            <div class="p-5 sm:p-7">
+                <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-orange-400 to-rose-500 text-white">Exercise 3</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/70">Keyword Rewrite</span>
+                        </div>
+                        <h3 class="font-display text-xl font-extrabold text-slate-900">EVI Formal Upgrade — Inversion &amp; Short Forms</h3>
+                        <p class="text-sm text-slate-500 mt-0.5">Type 1–3 words using the keyword to upgrade each sentence without changing its meaning.</p>
+                    </div>
+                    <span id="ex3-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">0 / 8</span>
+                </div>
+
+                <div id="ex3-items" class="space-y-4"></div>
+                <div id="ex3-actions" class="mt-6 pt-5 border-t border-slate-100"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- EXERCISE 4: SENTENCE BUILDER — CLICK TO ORDER -->
+        <!-- ========================================================= -->
+        <section id="ex4" class="exercise-section bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-indigo-400 via-blue-400 to-violet-500"></div>
+            <div class="p-5 sm:p-7">
+                <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-indigo-500 to-violet-500 text-white">Exercise 4</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/70">Click to Order</span>
+                        </div>
+                        <h3 class="font-display text-xl font-extrabold text-slate-900">Sentence Builder — Click to Order</h3>
+                        <p class="text-sm text-slate-500 mt-0.5">Click the shuffled phrase tiles in order to build each sentence. Click a placed tile to move it back.</p>
+                    </div>
+                    <span id="ex4-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">0 / 8</span>
+                </div>
+
+                <div id="ex4-items" class="space-y-4"></div>
+                <div id="ex4-actions" class="mt-6 pt-5 border-t border-slate-100"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- EXERCISE 5: EVI USE OF ENGLISH — THE INTERNSHIP INTERVIEW -->
+        <!-- ========================================================= -->
+        <section id="ex5" class="exercise-section bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="h-1.5 w-full bg-gradient-to-r from-sky-400 via-indigo-400 to-teal-400"></div>
+            <div class="p-5 sm:p-7">
+                <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gradient-to-r from-sky-500 to-teal-500 text-white">Exercise 5</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200/70">Connected Story &bull; Word Bank</span>
+                        </div>
+                        <h3 class="font-display text-xl font-extrabold text-slate-900">EVI Use of English — The Internship Interview</h3>
+                        <p class="text-sm text-slate-500 mt-0.5">Complete the 8-part story using the Word Bank below. Words dim automatically as you type them.</p>
+                    </div>
+                    <span id="ex5-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">0 / 8</span>
+                </div>
+
+                <!-- Dynamic Word Bank -->
+                <div class="mb-5 p-4 rounded-xl bg-gradient-to-r from-sky-50/90 to-teal-50/90 border border-sky-200/70">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-2">Interactive Word Bank</div>
+                    <div id="ex5-wordbank" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div id="ex5-items" class="space-y-3.5"></div>
+                <div id="ex5-actions" class="mt-6 pt-5 border-t border-slate-100"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- FINAL SUMMARY CARD -->
+        <!-- ========================================================= -->
+        <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Lab 2 Progress</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Your Overall Score</h2>
+                    <p id="summary-message" class="text-sm text-slate-300 mt-1">Complete the exercises above and check your answers!</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <div id="summary-total" class="font-display text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-teal-300 to-violet-300">
+                            0 / 40
+                        </div>
+                        <div class="text-xs text-slate-400">Total Correct</div>
+                    </div>
+                    <button type="button" onclick="checkAllExercises()" class="px-5 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-teal-300 to-sky-400 hover:opacity-95 text-slate-950 shadow-md transition-all active:scale-95">
+                        Check All
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6 pt-6 border-t border-white/10">
+                <div class="bg-white/10 rounded-xl p-3 text-center">
+                    <div class="text-[11px] text-slate-300">Ex 1: IF Choice</div>
+                    <div id="sum-ex1" class="font-display font-bold text-lg text-white mt-0.5">0 / 8</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-3 text-center">
+                    <div class="text-[11px] text-slate-300">Ex 2: Modals</div>
+                    <div id="sum-ex2" class="font-display font-bold text-lg text-white mt-0.5">0 / 8</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-3 text-center">
+                    <div class="text-[11px] text-slate-300">Ex 3: Upgrade</div>
+                    <div id="sum-ex3" class="font-display font-bold text-lg text-white mt-0.5">0 / 8</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-3 text-center">
+                    <div class="text-[11px] text-slate-300">Ex 4: Builder</div>
+                    <div id="sum-ex4" class="font-display font-bold text-lg text-white mt-0.5">0 / 8</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-3 text-center col-span-2 sm:col-span-1">
+                    <div class="text-[11px] text-slate-300">Ex 5: Story</div>
+                    <div id="sum-ex5" class="font-display font-bold text-lg text-white mt-0.5">0 / 8</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- QUICK RULES MODAL -->
+    <!-- ========================================================= -->
+    <div id="rules-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-violet-50 via-sky-50 to-teal-50">
+                <div>
+                    <h3 class="font-display font-extrabold text-lg text-slate-900">Quick Rules Cheat Sheet</h3>
+                    <p class="text-xs text-slate-500">Conditionals 0, 1, 2, 3 — Replacing IF, WILL, WOULD &amp; WOULD HAVE</p>
+                </div>
+                <button type="button" onclick="closeRulesModal()" class="p-2 rounded-xl hover:bg-white text-slate-500 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm">
+                <!-- IF Replacements -->
+                <div>
+                    <h4 class="font-display font-bold text-violet-700 uppercase text-xs tracking-wider mb-2">1. Replacing "IF"</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>When</strong> (0, 1): 100% certain it happens.</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>Unless</strong> (0, 1, 2, 3): "If... not" (+ positive verb!).</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>As long as / Provided (that)</strong> (0, 1, 2): "Only if" (strict rule).</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>In case</strong> (0, 1): Prepare BEFORE a possible problem.</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>Even if</strong> (all): Strong contrast ("doesn't matter whether").</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>Suppose</strong> (1, 2, 3): Imagine a situation (great for questions).</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>Otherwise</strong> (1, 2, 3): "If not, this bad result happens."</div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>Without / But for</strong> (2, 3): Followed by Noun / -ing.</div>
+                        <div class="p-3 rounded-xl bg-violet-50/80 border border-violet-100 sm:col-span-2">
+                            <strong>Formal Inversion:</strong> Type 1: <em>Should + S + V1</em> &bull; Type 2: <em>Were + S + ...</em> &bull; Type 3: <em>Had + S + V3</em>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WILL / WOULD / WOULD HAVE Replacements -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-100">
+                        <h4 class="font-display font-bold text-teal-800 text-xs uppercase mb-1.5">2. Replace WILL (1st)</h4>
+                        <ul class="space-y-1 text-slate-700 text-xs">
+                            <li><strong>may / might</strong> (low chance)</li>
+                            <li><strong>can / could</strong> (permission / ability)</li>
+                            <li><strong>must / have to</strong> (duty / rule)</li>
+                            <li><strong>should</strong> (advice)</li>
+                            <li><strong>Imperative</strong> (order / instruction)</li>
+                        </ul>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-100">
+                        <h4 class="font-display font-bold text-rose-800 text-xs uppercase mb-1.5">3. Replace WOULD (2nd)</h4>
+                        <ul class="space-y-1 text-slate-700 text-xs">
+                            <li><strong>might + V1</strong> (unreal low chance)</li>
+                            <li><strong>could + V1</strong> (unreal ability)</li>
+                            <li><strong>should + V1</strong> (advice / duty)</li>
+                        </ul>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                        <h4 class="font-display font-bold text-indigo-800 text-xs uppercase mb-1.5">4. Replace WOULD HAVE (3rd)</h4>
+                        <ul class="space-y-1 text-slate-700 text-xs">
+                            <li><strong>might have + V3</strong> (past possibility)</li>
+                            <li><strong>could have + V3</strong> (missed chance)</li>
+                            <li><strong>should have + V3</strong> (past regret)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION LOGIC & DATA -->
+    <!-- ========================================================= -->
+    <script>
+        // ==========================================
+        // UTILITIES & GLOBAL SCORE
+        // ==========================================
+        function normalize(str) {
+            return (str || '')
+                .toLowerCase()
+                .trim()
+                .replace(/[.,!?;:"“”]/g, '')
+                .replace(/’/g, "'")
+                .replace(/\s+/g, ' ');
+        }
+
+        const scores = { ex1: 0, ex2: 0, ex3: 0, ex4: 0, ex5: 0 };
+
+        function updateGlobalScore() {
+            const total = Object.values(scores).reduce((a, b) => a + b, 0);
+            document.getElementById('global-score-text').textContent = `${total} / 40`;
+            document.getElementById('global-progress-bar').style.width = `${(total / 40) * 100}%`;
+            document.getElementById('summary-total').textContent = `${total} / 40`;
+
+            Object.keys(scores).forEach(k => {
+                document.getElementById(`${k}-badge`).textContent = `${scores[k]} / 8`;
+                document.getElementById(`sum-${k}`).textContent = `${scores[k]} / 8`;
+            });
+
+            const msg = document.getElementById('summary-message');
+            if (total === 40) {
+                msg.textContent = "Outstanding! 40 / 40 — You are completely ready for the EVI!";
+            } else if (total >= 30) {
+                msg.textContent = "Great work! Review the red items and re-check to hit 40 / 40.";
+            } else if (total > 0) {
+                msg.textContent = "Nice start! Use the Hint or Explanation buttons on any tricky sentence.";
+            } else {
+                msg.textContent = "Complete the exercises above and check your answers!";
+            }
+        }
+
+        // ==========================================
+        // PER-SENTENCE CONTROLS (HINT / EXPLANATION / SHOW ANSWER)
+        // ==========================================
+        function renderSentenceControls(exId, idx, hint, explanation, answerText) {
+            return `
+                <div class="mt-3 pt-2.5 border-t border-slate-200/60 flex flex-wrap items-center gap-1.5">
+                    <button type="button" id="${exId}-${idx}-btn-hint" onclick="toggleSentenceDrawer('${exId}', ${idx}, 'hint')"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 transition-all">
+                        Hint
+                    </button>
+                    <button type="button" id="${exId}-${idx}-btn-explanation" onclick="toggleSentenceDrawer('${exId}', ${idx}, 'explanation')"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200/80 transition-all">
+                        Explanation
+                    </button>
+                    <button type="button" id="${exId}-${idx}-btn-answer" onclick="toggleSentenceDrawer('${exId}', ${idx}, 'answer')"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 transition-all">
+                        Show Answer
+                    </button>
+                </div>
+                <div id="${exId}-${idx}-drawer-hint" class="hidden reveal-box mt-2 text-xs text-amber-900 bg-amber-50/90 px-3 py-2 rounded-xl border border-amber-200/80">
+                    <strong class="font-bold">Hint:</strong> ${hint}
+                </div>
+                <div id="${exId}-${idx}-drawer-explanation" class="hidden reveal-box mt-2 text-xs text-indigo-900 bg-indigo-50/90 px-3 py-2 rounded-xl border border-indigo-200/80">
+                    <strong class="font-bold">Explanation:</strong> ${explanation}
+                </div>
+                <div id="${exId}-${idx}-drawer-answer" class="hidden reveal-box mt-2 text-xs text-emerald-900 bg-emerald-50/90 px-3 py-2 rounded-xl border border-emerald-200/80">
+                    <strong class="font-bold">Answer:</strong> <span class="inline-block px-2 py-0.5 rounded-md bg-white border border-emerald-200 font-bold text-emerald-800 ml-1">${answerText}</span>
+                </div>
+            `;
+        }
+
+        function toggleSentenceDrawer(exId, idx, type) {
+            const drawer = document.getElementById(`${exId}-${idx}-drawer-${type}`);
+            const btn = document.getElementById(`${exId}-${idx}-btn-${type}`);
+            const isHidden = drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', !isHidden);
+
+            const ringClass = type === 'hint' ? 'ring-amber-400' : type === 'explanation' ? 'ring-indigo-400' : 'ring-emerald-400';
+            if (isHidden) {
+                btn.classList.add('ring-2', 'ring-offset-1', ringClass);
+            } else {
+                btn.classList.remove('ring-2', 'ring-offset-1', ringClass);
+            }
+        }
+
+        // ==========================================
+        // EXERCISE ACTION BAR (CHECK & RESET)
+        // ==========================================
+        function renderActionBar(exId, gradientClass) {
+            const container = document.getElementById(`${exId}-actions`);
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onclick="checkExercise('${exId}')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r ${gradientClass} hover:opacity-95 shadow-sm transition-all active:scale-95">
+                        Check Exercise
+                    </button>
+                    <button type="button" onclick="resetExercise('${exId}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 transition-colors">
+                        Reset Exercise
+                    </button>
+                </div>
+                <div id="${exId}-status" class="mt-3 text-xs sm:text-sm font-semibold hidden"></div>
+            `;
+        }
+
+        function setStatus(exId, correctCount, totalCount) {
+            const el = document.getElementById(`${exId}-status`);
+            el.classList.remove('hidden', 'text-emerald-700', 'bg-emerald-50', 'border-emerald-200', 'text-amber-800', 'bg-amber-50', 'border-amber-200');
+            el.classList.add('px-4', 'py-2.5', 'rounded-xl', 'border');
+
+            if (correctCount === totalCount) {
+                el.classList.add('text-emerald-700', 'bg-emerald-50', 'border-emerald-200');
+                el.textContent = `${correctCount} / ${totalCount} correct! Excellent work!`;
+            } else {
+                el.classList.add('text-amber-800', 'bg-amber-50', 'border-amber-200');
+                el.textContent = `${correctCount} / ${totalCount} correct. Wrong answers stay in place—fix the red ones and click Check Exercise again!`;
+            }
+        }
+
+        // ==========================================
+        // EXERCISE 1: CONTEXT CHOICE — REPLACING IF
+        // ==========================================
+        const ex1Data = [
+            {
+                before: "",
+                after: "the exam timer reaches zero, the online platform automatically submits your answers.",
+                options: ["When", "Unless", "Suppose", "In case"],
+                correct: "When",
+                hint: "This happens 100% of the time in an online test (Type 0).",
+                explanation: "Use 'When' in Type 0 Conditionals for automatic rules or facts that are always true."
+            },
+            {
+                before: "You won't get a cheap train ticket to Krakow",
+                after: "you book it at least two weeks in advance.",
+                options: ["in case", "unless", "when", "provided that"],
+                correct: "unless",
+                hint: "Means 'if you do not book' (notice the positive verb 'book').",
+                explanation: "1st Conditional: 'unless' means 'if... not' and is always followed by a positive verb."
+            },
+            {
+                before: "You can borrow my spare laptop for your presentation",
+                after: "you don't install any unknown software on it.",
+                options: ["as long as", "unless", "otherwise", "suppose"],
+                correct: "as long as",
+                hint: "Sets a clear agreement meaning 'only if'.",
+                explanation: "'As long as' replaces 'if' to state a strict condition or agreement."
+            },
+            {
+                before: "Pack a universal power adapter in your suitcase",
+                after: "the hotel sockets are different from ours.",
+                options: ["unless", "in case", "when", "otherwise"],
+                correct: "in case",
+                hint: "You pack it BEFORE traveling to prepare for a possible problem.",
+                explanation: "'In case' expresses preparation before something might happen."
+            },
+            {
+                before: "",
+                after: "the internship paid a very high salary, I still wouldn't move to a city with no parks.",
+                options: ["Unless", "In case", "Even if", "When"],
+                correct: "Even if",
+                hint: "Shows strong contrast: the speaker's decision stays the same.",
+                explanation: "2nd Conditional: 'Even if' emphasizes that the unreal condition does not change the result."
+            },
+            {
+                before: "",
+                after: "your university offered a free semester in Japan, would you apply?",
+                options: ["Suppose", "Unless", "Otherwise", "In case"],
+                correct: "Suppose",
+                hint: "Used to imagine a hypothetical situation, especially in questions.",
+                explanation: "2nd Conditional: 'Suppose' (= Imagine that) introduces an imaginary question."
+            },
+            {
+                before: "Back up your graduation thesis to the cloud tonight;",
+                after: ", you could lose weeks of work if your computer crashes.",
+                options: ["unless", "as long as", "otherwise", "provided that"],
+                correct: "otherwise",
+                hint: "Means 'if you do not do that, this bad result will happen'.",
+                explanation: "'Otherwise' connects two clauses and replaces 'if you don't'."
+            },
+            {
+                before: "The museum offers free entry to all master's students",
+                after: "they show a valid student card at the desk.",
+                options: ["unless", "provided that", "otherwise", "suppose"],
+                correct: "provided that",
+                hint: "A slightly formal way to say 'only if'.",
+                explanation: "'Provided that' is a formal replacement for 'if' used for official rules and requirements."
+            }
+        ];
+
+        function renderEx1() {
+            const container = document.getElementById('ex1-items');
+            container.innerHTML = ex1Data.map((item, idx) => `
+                <div id="ex1-row-${idx}" class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 transition-colors">
+                    <div class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                        <span class="font-bold text-violet-600 mr-1.5">${idx + 1}.</span>
+                        ${item.before}
+                        <select id="ex1-select-${idx}" class="mx-1 px-2.5 py-1 rounded-lg border border-violet-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-400 transition-all">
+                            <option value="">choose...</option>
+                            ${item.options.map(o => `<option value="${o}">${o}</option>`).join('')}
+                        </select>
+                        ${item.after}
+                    </div>
+                    ${renderSentenceControls('ex1', idx, item.hint, item.explanation, item.correct)}
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // EXERCISE 2: MATCH THE MEANING — MODALS
+        // ==========================================
+        const ex2Data = [
+            {
+                badge: "Advice",
+                badgeColor: "bg-teal-100 text-teal-800",
+                sentence: "If you want to save money on groceries, you ___ plan your meals before shopping.",
+                options: ["should", "might have", "would"],
+                correct: "should",
+                hint: "1st Conditional modal for giving good advice.",
+                explanation: "In Type 1, 'should' replaces 'will' to give practical advice."
+            },
+            {
+                badge: "Low chance",
+                badgeColor: "bg-sky-100 text-sky-800",
+                sentence: "If the train is delayed by snow, we ___ miss the opening speech.",
+                options: ["must", "might", "could have"],
+                correct: "might",
+                hint: "1st Conditional modal meaning 'maybe' (not 100% sure).",
+                explanation: "In Type 1, 'might' (or 'may') replaces 'will' to show possibility."
+            },
+            {
+                badge: "Permission",
+                badgeColor: "bg-emerald-100 text-emerald-800",
+                sentence: "If you finish the lab report early, you ___ use the studio to record your podcast.",
+                options: ["can", "should have", "would"],
+                correct: "can",
+                hint: "1st Conditional modal meaning 'you are allowed to'.",
+                explanation: "In Type 1, 'can' replaces 'will' to give permission."
+            },
+            {
+                badge: "Duty / Rule",
+                badgeColor: "bg-amber-100 text-amber-800",
+                sentence: "If you bring a carry-on bag on this airline, it ___ fit inside the metal frame.",
+                options: ["might", "must", "could"],
+                correct: "must",
+                hint: "1st Conditional modal for a strict rule or obligation.",
+                explanation: "In Type 1, 'must' replaces 'will' to state a strict rule."
+            },
+            {
+                badge: "Instruction / Order",
+                badgeColor: "bg-violet-100 text-violet-800",
+                sentence: "If the Wi-Fi stops working during the exam, ___ your hand immediately!",
+                options: ["raise", "will raise", "would raise"],
+                correct: "raise",
+                hint: "Use the imperative (base verb with no subject) for a direct instruction.",
+                explanation: "In Type 1, an imperative ('raise') replaces 'will' for orders or instructions."
+            },
+            {
+                badge: "Unreal ability",
+                badgeColor: "bg-rose-100 text-rose-800",
+                sentence: "If I lived closer to the university campus, I ___ walk to every lecture.",
+                options: ["can", "could", "will"],
+                correct: "could",
+                hint: "2nd Conditional (unreal present): past form of 'can'.",
+                explanation: "In Type 2, 'could' replaces 'would' to express unreal ability or possibility."
+            },
+            {
+                badge: "Past regret",
+                badgeColor: "bg-orange-100 text-orange-800",
+                sentence: "If you had noticed the typo in the email, you ___ told the manager before sending it.",
+                options: ["should have", "should", "might"],
+                correct: "should have",
+                hint: "3rd Conditional: expresses what was the right thing to do in the past (+ V3 'told').",
+                explanation: "In Type 3, 'should have + V3' replaces 'would have' to express regret or criticism."
+            },
+            {
+                badge: "Past possibility",
+                badgeColor: "bg-indigo-100 text-indigo-800",
+                sentence: "If they had applied a week earlier, they ___ got a discount on the conference pass.",
+                options: ["could", "might have", "must have"],
+                correct: "might have",
+                hint: "3rd Conditional: uncertain possibility in the past (+ V3 'got').",
+                explanation: "In Type 3, 'might have + V3' replaces 'would have' for a possible past result."
+            }
+        ];
+
+        const ex2User = new Array(ex2Data.length).fill(null);
+
+        function renderEx2() {
+            const container = document.getElementById('ex2-items');
+            container.innerHTML = ex2Data.map((item, idx) => `
+                <div id="ex2-row-${idx}" class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-sm sm:text-base text-slate-800 font-medium">
+                            <span class="font-bold text-teal-600 mr-1.5">${idx + 1}.</span>
+                            <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold mr-1.5 align-middle ${item.badgeColor}">[${item.badge}]</span>
+                            ${item.sentence.replace('___', `<span id="ex2-blank-${idx}" class="inline-block min-w-[70px] text-center px-2 py-0.5 mx-1 rounded-md border-b-2 border-teal-400 bg-white font-bold text-teal-700">...</span>`)}
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 shrink-0">
+                            ${item.options.map(opt => `
+                                <button type="button" onclick="selectEx2(${idx}, '${opt}')" id="ex2-opt-${idx}-${opt.replace(/\s+/g,'_')}"
+                                    class="ex2-opt-${idx} px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white hover:bg-teal-50 text-slate-700 border border-slate-200 transition-all">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ${renderSentenceControls('ex2', idx, item.hint, item.explanation, item.correct)}
+                </div>
+            `).join('');
+        }
+
+        function selectEx2(idx, val) {
+            ex2User[idx] = val;
+            document.getElementById(`ex2-blank-${idx}`).textContent = val;
+            document.querySelectorAll(`.ex2-opt-${idx}`).forEach(btn => {
+                btn.classList.remove('bg-teal-600', 'text-white', 'border-teal-600');
+                btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+            });
+            const active = document.getElementById(`ex2-opt-${idx}-${val.replace(/\s+/g,'_')}`);
+            active.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+            active.classList.add('bg-teal-600', 'text-white', 'border-teal-600');
+        }
+
+        // ==========================================
+        // EXERCISE 3: EVI FORMAL UPGRADE (1-3 WORDS)
+        // ==========================================
+        const ex3Data = [
+            {
+                orig: "If you require a vegetarian meal on the flight, let us know in advance.",
+                keyword: "SHOULD",
+                before: "",
+                after: "a vegetarian meal on the flight, let us know in advance.",
+                accept: ["should you require"],
+                display: "Should you require",
+                hint: "Type 1 formal inversion: Should + subject + base verb (3 words).",
+                explanation: "Type 1 Inversion: 'Should you require' replaces 'If you require' in formal English."
+            },
+            {
+                orig: "If I were in your shoes, I would take the remote marketing job.",
+                keyword: "WERE",
+                before: "",
+                after: "in your shoes, I would take the remote marketing job.",
+                accept: ["were i"],
+                display: "Were I",
+                hint: "Type 2 formal inversion: drop 'If' and put 'Were' before 'I' (2 words).",
+                explanation: "Type 2 Inversion: 'If I were' becomes 'Were I'."
+            },
+            {
+                orig: "If we had booked the hotel earlier, we would have saved 30%.",
+                keyword: "HAD",
+                before: "",
+                after: "the hotel earlier, we would have saved 30%.",
+                accept: ["had we booked"],
+                display: "Had we booked",
+                hint: "Type 3 formal inversion: Had + subject + V3 (3 words).",
+                explanation: "Type 3 Inversion: 'If we had booked' becomes 'Had we booked'."
+            },
+            {
+                orig: "If there were no GPS apps, driving in a foreign city would be stressful.",
+                keyword: "WITHOUT",
+                before: "",
+                after: ", driving in a foreign city would be stressful.",
+                accept: ["without gps apps"],
+                display: "Without GPS apps",
+                hint: "Use 'Without' + noun phrase 'GPS apps' (3 words).",
+                explanation: "'Without + noun' is a clean B1 replacement for 'If there were no...'."
+            },
+            {
+                orig: "If it hadn't been for her advice, I would have chosen the wrong course.",
+                keyword: "BUT FOR",
+                before: "",
+                after: "advice, I would have chosen the wrong course.",
+                accept: ["but for her"],
+                display: "But for her",
+                hint: "Use 'But for' + possessive pronoun 'her' (3 words).",
+                explanation: "'But for + noun' is a formal Type 3 replacement meaning 'If it hadn't been for...'."
+            },
+            {
+                orig: "If you don't confirm your email address, your account will expire.",
+                keyword: "UNLESS",
+                before: "",
+                after: "your email address, your account will expire.",
+                accept: ["unless you confirm"],
+                display: "Unless you confirm",
+                hint: "Replace 'If you don't' with 'Unless you' + positive verb (no double negative!).",
+                explanation: "'Unless' already carries a negative meaning, so use the positive verb 'confirm'."
+            },
+            {
+                orig: "Download the offline map because you might lose mobile signal in the mountains.",
+                keyword: "IN CASE",
+                before: "Download the offline map",
+                after: "mobile signal in the mountains.",
+                accept: ["in case you lose"],
+                display: "in case you lose",
+                hint: "Use 'in case' + Present Simple ('you lose'), without 'might' or 'will'.",
+                explanation: "'In case' is followed by Present Simple for future preparation: 'in case you lose'."
+            },
+            {
+                orig: "If you don't renew your library card, you won't be able to borrow e-books.",
+                keyword: "OTHERWISE",
+                before: "Renew your library card;",
+                after: "won't be able to borrow e-books.",
+                accept: ["otherwise you", "otherwise, you"],
+                display: "otherwise you",
+                hint: "Link the two clauses with 'otherwise' + subject 'you' (2 words).",
+                explanation: "'Otherwise' means 'if you don't' and connects the instruction to the negative result."
+            }
+        ];
+
+        function renderEx3() {
+            const container = document.getElementById('ex3-items');
+            container.innerHTML = ex3Data.map((item, idx) => `
+                <div id="ex3-row-${idx}" class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="text-xs sm:text-sm text-slate-500">
+                            <span class="font-bold text-rose-600 mr-1">${idx + 1}.</span> ${item.orig}
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold tracking-wide bg-rose-100 text-rose-800">${item.keyword}</span>
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                        &rarr; ${item.before}
+                        <input id="ex3-input-${idx}" type="text" autocomplete="off" placeholder="type 1–3 words..."
+                            class="w-44 sm:w-52 mx-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-400 transition-all">
+                        ${item.after}
+                    </div>
+                    ${renderSentenceControls('ex3', idx, item.hint, item.explanation, item.display)}
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // EXERCISE 4: SENTENCE BUILDER — CLICK TO ORDER
+        // ==========================================
+        const ex4Data = [
+            {
+                correct: ["When", "you press", "this button,", "the screen", "locks automatically."],
+                shuffled: ["the screen", "When", "locks automatically.", "this button,", "you press"],
+                hint: "Type 0 fact: start with 'When' + Present Simple, then the result.",
+                explanation: "Type 0 uses 'When + Present Simple, Present Simple' for automatic results."
+            },
+            {
+                correct: ["Unless", "you practise", "speaking daily,", "your fluency", "won't improve."],
+                shuffled: ["won't improve.", "you practise", "Unless", "your fluency", "speaking daily,"],
+                hint: "Start with 'Unless' + positive verb, then the negative result.",
+                explanation: "'Unless' means 'if not', so it takes the positive verb 'practise'."
+            },
+            {
+                correct: ["Take", "some cash", "in case", "the café", "doesn't accept cards."],
+                shuffled: ["in case", "doesn't accept cards.", "Take", "the café", "some cash"],
+                hint: "Start with the imperative action ('Take...'), then 'in case' + possible problem.",
+                explanation: "'In case' explains why you prepare beforehand."
+            },
+            {
+                correct: ["Even if", "the weather", "gets worse,", "we might", "still go hiking."],
+                shuffled: ["still go hiking.", "Even if", "we might", "gets worse,", "the weather"],
+                hint: "Start with 'Even if' for contrast, then 'we might' for possibility.",
+                explanation: "'Even if' shows contrast, and 'might' replaces 'will' for possibility."
+            },
+            {
+                correct: ["If you", "feel dizzy,", "you should", "sit down", "and drink water."],
+                shuffled: ["sit down", "If you", "and drink water.", "you should", "feel dizzy,"],
+                hint: "1st Conditional advice: 'If you...' followed by 'you should...'.",
+                explanation: "'Should' replaces 'will' in Type 1 to give helpful advice."
+            },
+            {
+                correct: ["Were I", "in your place,", "I would", "choose", "the IT degree."],
+                shuffled: ["choose", "I would", "Were I", "the IT degree.", "in your place,"],
+                hint: "Type 2 formal inversion: start with 'Were I...'.",
+                explanation: "'Were I in your place' is the formal inversion of 'If I were in your place'."
+            },
+            {
+                correct: ["Had I", "checked", "the schedule,", "I wouldn't have", "missed", "the bus."],
+                shuffled: ["missed", "the schedule,", "Had I", "the bus.", "I wouldn't have", "checked"],
+                hint: "Type 3 formal inversion: 'Had I' + V3 ('checked'), then 'I wouldn't have' + V3.",
+                explanation: "'Had I checked' is Type 3 inversion replacing 'If I had checked'."
+            },
+            {
+                correct: ["Without", "good teamwork,", "the startup", "could not have", "launched on time."],
+                shuffled: ["the startup", "launched on time.", "Without", "could not have", "good teamwork,"],
+                hint: "Start with 'Without' + noun phrase, then Type 3 modal 'could not have'.",
+                explanation: "'Without + noun' pairs with 'could not have + V3' for an unreal past result."
+            }
+        ];
+
+        // State for Exercise 4: arrays of placed chunk indices from shuffled[]
+        const ex4Placed = ex4Data.map(() => []);
+
+        function renderEx4() {
+            const container = document.getElementById('ex4-items');
+            container.innerHTML = ex4Data.map((item, idx) => `
+                <div id="ex4-row-${idx}" class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 transition-colors">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold text-indigo-600">Sentence ${idx + 1}</span>
+                        <button type="button" onclick="clearEx4Sentence(${idx})" title="Clear placed tiles"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 border border-slate-200/80 transition-colors">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            <span>Clear</span>
+                        </button>
+                    </div>
+
+                    <!-- Answer Zone -->
+                    <div id="ex4-zone-${idx}" class="min-h-[44px] p-2 rounded-xl bg-white border-2 border-dashed border-indigo-200/80 flex flex-wrap gap-1.5 items-center mb-2.5 transition-all">
+                        <span class="text-xs text-slate-400 px-1.5">Click tiles below to build the sentence...</span>
+                    </div>
+
+                    <!-- Bank of Shuffled Tiles -->
+                    <div id="ex4-bank-${idx}" class="flex flex-wrap gap-1.5"></div>
+
+                    ${renderSentenceControls('ex4', idx, item.hint, item.explanation, item.correct.join(' '))}
+                </div>
+            `).join('');
+
+            ex4Data.forEach((_, idx) => updateEx4UI(idx));
+        }
+
+        function updateEx4UI(idx) {
+            const item = ex4Data[idx];
+            const placed = ex4Placed[idx];
+            const zone = document.getElementById(`ex4-zone-${idx}`);
+            const bank = document.getElementById(`ex4-bank-${idx}`);
+
+            if (placed.length === 0) {
+                zone.innerHTML = `<span class="text-xs text-slate-400 px-1.5">Click tiles below to build the sentence...</span>`;
+            } else {
+                zone.innerHTML = placed.map((chunkIdx, pos) => `
+                    <button type="button" onclick="removeEx4Tile(${idx}, ${pos})"
+                        class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-2xs transition-all active:scale-95">
+                        ${item.shuffled[chunkIdx]}
+                    </button>
+                `).join('');
+            }
+
+            bank.innerHTML = item.shuffled.map((text, chunkIdx) => {
+                const isUsed = placed.includes(chunkIdx);
+                return `
+                    <button type="button" onclick="addEx4Tile(${idx}, ${chunkIdx})" ${isUsed ? 'disabled' : ''}
+                        class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold border transition-all ${
+                            isUsed
+                                ? 'bg-slate-100 text-slate-300 border-slate-200/60 cursor-default'
+                                : 'bg-white hover:bg-indigo-50 text-slate-700 border-slate-200 shadow-2xs active:scale-95'
+                        }">
+                        ${text}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function addEx4Tile(idx, chunkIdx) {
+            if (!ex4Placed[idx].includes(chunkIdx)) {
+                ex4Placed[idx].push(chunkIdx);
+                updateEx4UI(idx);
+            }
+        }
+
+        function removeEx4Tile(idx, pos) {
+            ex4Placed[idx].splice(pos, 1);
+            updateEx4UI(idx);
+        }
+
+        function clearEx4Sentence(idx) {
+            ex4Placed[idx] = [];
+            updateEx4UI(idx);
+        }
+
+        // ==========================================
+        // EXERCISE 5: EVI USE OF ENGLISH — THE INTERNSHIP INTERVIEW
+        // ==========================================
+        const ex5WordBank = ["in case", "unless", "should", "otherwise", "as long as", "might", "Had", "could have"];
+
+        const ex5Data = [
+            {
+                before: "Before my first internship interview, my mentor told me: \"",
+                after: "you research the company's recent projects, you won't sound prepared.\"",
+                accept: ["unless"],
+                display: "Unless",
+                hint: "Means 'if you do not research' (+ positive verb).",
+                explanation: "'Unless' replaces 'if... not' and takes a positive verb ('research')."
+            },
+            {
+                before: "\"If they ask about your weaknesses, you",
+                after: "mention one real skill you are actively improving.\"",
+                accept: ["should"],
+                display: "should",
+                hint: "Type 1 modal for giving good advice.",
+                explanation: "'Should' replaces 'will' in Type 1 to give practical advice."
+            },
+            {
+                before: "The night before the interview, I printed two extra copies of my CV",
+                after: "the office printer broke down.",
+                accept: ["in case"],
+                display: "in case",
+                hint: "Preparing BEFORE a possible problem happens.",
+                explanation: "'In case' expresses preparation beforehand."
+            },
+            {
+                before: "I also set two alarms for 7:00 a.m.;",
+                after: ", I would risk oversleeping and missing the morning train.",
+                accept: ["otherwise"],
+                display: "otherwise",
+                hint: "Means 'if I didn't do that, this bad result would happen'.",
+                explanation: "'Otherwise' links two clauses to show the negative consequence."
+            },
+            {
+                before: "At the interview, the manager said I could work two days a week from home",
+                after: "I attended the Monday team meetings in person.",
+                accept: ["as long as"],
+                display: "as long as",
+                hint: "Means 'only if' — sets a clear rule or condition.",
+                explanation: "'As long as' replaces 'if' to express a strict requirement."
+            },
+            {
+                before: "She added that if I performed well during the summer, the company",
+                after: "offer me a part-time contract in autumn, though it depended on the budget.",
+                accept: ["might"],
+                display: "might",
+                hint: "Shows a possible result that is not 100% certain.",
+                explanation: "'Might' replaces 'would' to show an uncertain possibility."
+            },
+            {
+                before: "Walking home, I felt so relieved: \"",
+                after: "I panicked during the technical question, I would have ruined my chances,\" I thought.",
+                accept: ["had"],
+                display: "Had",
+                hint: "Type 3 formal inversion before 'I panicked' (1 word).",
+                explanation: "'Had + Subject + V3' is Type 3 formal inversion ('Had I panicked')."
+            },
+            {
+                before: "Even though I was nervous, I realized that if I had practised one more mock interview, I",
+                after: "answered the final question even more confidently.",
+                accept: ["could have"],
+                display: "could have",
+                hint: "Type 3 modal for past ability / missed opportunity (+ V3 'answered').",
+                explanation: "'Could have + V3' replaces 'would have' to express past ability."
+            }
+        ];
+
+        function renderEx5() {
+            const wb = document.getElementById('ex5-wordbank');
+            wb.innerHTML = ex5WordBank.map((word, wIdx) => `
+                <span id="ex5-wb-${wIdx}" class="px-3 py-1 rounded-lg bg-white text-slate-800 font-semibold text-xs sm:text-sm border border-sky-200/80 shadow-2xs transition-all">
+                    ${word}
+                </span>
+            `).join('');
+
+            const container = document.getElementById('ex5-items');
+            container.innerHTML = ex5Data.map((item, idx) => `
+                <div id="ex5-row-${idx}" class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 transition-colors">
+                    <div class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+                        <span class="font-bold text-sky-600 mr-1.5">${idx + 1}.</span>
+                        ${item.before}
+                        <input id="ex5-input-${idx}" type="text" autocomplete="off" placeholder="type word..."
+                            oninput="updateEx5WordBank()"
+                            class="w-32 sm:w-36 mx-1 px-2.5 py-1 rounded-lg border border-sky-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-400 transition-all">
+                        ${item.after}
+                    </div>
+                    ${renderSentenceControls('ex5', idx, item.hint, item.explanation, item.display)}
+                </div>
+            `).join('');
+        }
+
+        function updateEx5WordBank() {
+            const typedValues = ex5Data.map((_, idx) => normalize(document.getElementById(`ex5-input-${idx}`).value));
+            ex5WordBank.forEach((word, wIdx) => {
+                const chip = document.getElementById(`ex5-wb-${wIdx}`);
+                const isUsed = typedValues.includes(normalize(word));
+                if (isUsed) {
+                    chip.classList.add('opacity-40', 'line-through', 'bg-slate-100');
+                    chip.classList.remove('bg-white');
+                } else {
+                    chip.classList.remove('opacity-40', 'line-through', 'bg-slate-100');
+                    chip.classList.add('bg-white');
+                }
+            });
+        }
+
+        // ==========================================
+        // CHECK & RESET LOGIC (NEVER ERASES WRONG ANSWERS)
+        // ==========================================
+        function styleRow(rowEl, isCorrect) {
+            rowEl.classList.remove('bg-slate-50/80', 'border-slate-200/80', 'bg-emerald-50/70', 'border-emerald-300', 'bg-rose-50/70', 'border-rose-300');
+            if (isCorrect) {
+                rowEl.classList.add('bg-emerald-50/70', 'border-emerald-300');
+            } else {
+                rowEl.classList.add('bg-rose-50/70', 'border-rose-300');
+            }
+        }
+
+        function styleInput(inputEl, isCorrect) {
+            inputEl.classList.remove('border-slate-300', 'border-violet-300', 'border-sky-300', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+            if (isCorrect) {
+                inputEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+            } else {
+                inputEl.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+            }
+        }
+
+        function checkExercise(exId) {
+            let correctCount = 0;
+
+            if (exId === 'ex1') {
+                ex1Data.forEach((item, idx) => {
+                    const sel = document.getElementById(`ex1-select-${idx}`);
+                    const ok = sel.value === item.correct;
+                    if (ok) correctCount++;
+                    styleRow(document.getElementById(`ex1-row-${idx}`), ok);
+                    styleInput(sel, ok);
+                });
+            } else if (exId === 'ex2') {
+                ex2Data.forEach((item, idx) => {
+                    const ok = ex2User[idx] === item.correct;
+                    if (ok) correctCount++;
+                    styleRow(document.getElementById(`ex2-row-${idx}`), ok);
+                });
+            } else if (exId === 'ex3') {
+                ex3Data.forEach((item, idx) => {
+                    const input = document.getElementById(`ex3-input-${idx}`);
+                    const ok = item.accept.includes(normalize(input.value));
+                    if (ok) correctCount++;
+                    styleRow(document.getElementById(`ex3-row-${idx}`), ok);
+                    styleInput(input, ok);
+                });
+            } else if (exId === 'ex4') {
+                ex4Data.forEach((item, idx) => {
+                    const built = ex4Placed[idx].map(ci => item.shuffled[ci]).join(' ');
+                    const ok = built === item.correct.join(' ');
+                    if (ok) correctCount++;
+                    styleRow(document.getElementById(`ex4-row-${idx}`), ok);
+                });
+            } else if (exId === 'ex5') {
+                ex5Data.forEach((item, idx) => {
+                    const input = document.getElementById(`ex5-input-${idx}`);
+                    const ok = item.accept.includes(normalize(input.value));
+                    if (ok) correctCount++;
+                    styleRow(document.getElementById(`ex5-row-${idx}`), ok);
+                    styleInput(input, ok);
+                });
+            }
+
+            scores[exId] = correctCount;
+            setStatus(exId, correctCount, 8);
+            updateGlobalScore();
+        }
+
+        function checkAllExercises() {
+            ['ex1', 'ex2', 'ex3', 'ex4', 'ex5'].forEach(checkExercise);
+        }
+
+        function resetExercise(exId) {
+            scores[exId] = 0;
+            const status = document.getElementById(`${exId}-status`);
+            status.classList.add('hidden');
+
+            if (exId === 'ex1') {
+                renderEx1();
+            } else if (exId === 'ex2') {
+                ex2User.fill(null);
+                renderEx2();
+            } else if (exId === 'ex3') {
+                renderEx3();
+            } else if (exId === 'ex4') {
+                ex4Data.forEach((_, idx) => ex4Placed[idx] = []);
+                renderEx4();
+            } else if (exId === 'ex5') {
+                renderEx5();
+            }
+
+            updateGlobalScore();
+        }
+
+        // ==========================================
+        // QUICK RULES MODAL
+        // ==========================================
+        function openRulesModal() {
+            const modal = document.getElementById('rules-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeRulesModal() {
+            const modal = document.getElementById('rules-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('rules-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'rules-modal') closeRulesModal();
+        });
+
+        // ==========================================
+        // INITIALIZE APP
+        // ==========================================
+        window.onload = function() {
+            renderEx1();
+            renderEx2();
+            renderEx3();
+            renderEx4();
+            renderEx5();
+
+            renderActionBar('ex1', 'from-violet-500 to-sky-500');
+            renderActionBar('ex2', 'from-emerald-500 to-teal-500');
+            renderActionBar('ex3', 'from-orange-400 to-rose-500');
+            renderActionBar('ex4', 'from-indigo-500 to-violet-500');
+            renderActionBar('ex5', 'from-sky-500 to-teal-500');
+
+            updateGlobalScore();
+        };
+    </script>
+</body>
+</html>
